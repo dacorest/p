@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Review — GTD + Traction workbook</title>
+<style>
+:root{
+  --ink:#1c2536; --muted:#5b6779; --line:#dbe2ec; --bg:#f4f6fa; --card:#fff; --accent:#2f6fed;
+  --green:#1a7f37; --green-bg:#e6f4ea; --amber:#b45309; --amber-bg:#fef3c7; --red:#b91c1c; --red-bg:#fee2e2;
+  --radius:12px; --shadow:0 1px 3px rgba(28,35,54,.08),0 4px 16px rgba(28,35,54,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.55;font-size:15px;padding-bottom:80px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.01em}
+.logo span{color:var(--accent)}
+.subhead{font-size:12px;color:#5b6779;margin-right:auto}
+.save-note{font-size:12px;color:#98a2b3}
+main{max-width:1040px;margin:0 auto;padding:20px 20px 0}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 22px}
+.steps button{border:1px solid var(--line);background:#fff;padding:8px 13px;border-radius:999px;font:inherit;font-weight:600;font-size:13px;color:#5b6779;cursor:pointer}
+.steps button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.steps button .n{display:inline-block;width:18px;height:18px;line-height:18px;border-radius:50%;background:#dfe6f2;color:#5b6779;font-size:11px;margin-right:6px;text-align:center}
+.steps button.active .n{background:#fff;color:var(--accent)}
+.panel{display:none}
+.panel.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.card h2{margin:0 0 4px;font-size:19px}.card h3{margin:20px 0 8px;font-size:15px}
+.sub{color:#5b6779;font-size:13px;margin:0 0 14px}
+label{display:block;font-weight:600;font-size:13px;margin:12px 0 6px}
+input,select,textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff;color:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+textarea{resize:vertical;min-height:110px}
+.hint{font-size:12px;color:#8a94a6;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:9px;font:inherit;font-weight:600;padding:10px 18px;cursor:pointer;background:var(--accent);color:#fff}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.green{background:var(--green)}
+.btn.sm{padding:6px 12px;font-size:12px;border-radius:7px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+.tbl th{background:#f1f4fa;font-size:11px;text-transform:uppercase;letter-spacing:.03em}
+.conf{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+.conf-high{background:var(--green-bg);color:var(--green)}
+.conf-medium{background:var(--amber-bg);color:var(--amber)}
+.conf-low{background:var(--red-bg);color:var(--red)}
+.dd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:#0f1420;color:#c8d6f0;border-radius:10px;padding:14px;white-space:pre-wrap;word-break:break-word;max-height:460px;overflow:auto;margin-top:6px}
+.out-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:10px}
+.out-head h4{margin:0;font-size:13px;color:#5b6779;font-weight:700}
+.notice{border:1px solid var(--amber);background:var(--amber-bg);color:#7c4a03;border-radius:10px;padding:10px 14px;font-size:13px;margin:10px 0}
+.confbox{display:flex;align-items:center;gap:12px;background:#f1f5fb;border:1px dashed var(--accent);border-radius:10px;padding:12px 16px;margin-top:14px}
+.confbox input{width:20px;height:20px}
+.confbox label{font-weight:600;margin:0;cursor:pointer}
+code{background:#eef2fa;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-family:ui-monospace,Menlo,monospace;font-size:.92em}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:14px 0 4px;font-size:12px;color:#98a2b3}
+.fab{position:fixed;right:16px;bottom:16px;z-index:60}
+.rc{display:grid;grid-template-columns:2.2fr 1.3fr .7fr;gap:10px;margin-bottom:10px;align-items:center}
+.rc input,.rc select{width:100%}
+@media print{.steps,.fab{display:none}.dd{max-height:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="logo">Weekly<span>D</span></div>
+    <span class="subhead">GTD · Traction Level 10 workbook</span>
+    <span id="saveState" class="save-note">autosaved</span>
+  </div>
+</header>
+
+<main>
+  <nav class="steps" id="steps"></nav>
+
+  <section class="panel active" data-panel="intro">
+    <div class="card">
+      <h2>Weekly review — start here</h2>
+      <p class="sub">Six steps, top to bottom. Everything is saved locally in this browser; nothing is uploaded. Apply the generated output in Obsidian.</p>
+      <h3>Stage 0 — version control first</h3>
+      <div class="notice">Before applying output, archive originals in Obsidian:<br>
+        <code>Inbox/In.md</code> → <code>GTD/Archive/&lt;date&gt;_In.md</code><br>
+        <code>Inbox/routing-staging.md</code> → <code>GTD/Archive/&lt;date&gt;_routing-staging.md</code><br>
+        <code>GTD/NextActions/next.md</code> → <code>GTD/Archive/&lt;date&gt;_next.md</code></div>
+      <div class="grid2">
+        <div><label for="revDate">Review date</label><input id="revDate" type="date"></div>
+        <div><label for="batch">Inbox batch size</label><input id="batch" type="number" value="20" min="1" max="50"></div>
+      </div>
+      <h3>The steps</h3>
+      <table class="tbl">
+        <tr><th style="width:34px">#</th><th>Step</th><th>What you do</th></tr>
+        <tr><td>1</td><td><b>Brain dump</b></td><td>Voice note / stream of consciousness</td></tr>
+        <tr><td>2</td><td><b>Inbox items</b></td><td>Paste up to <span id="batchLbl">20</span> from routing-staging</td></tr>
+        <tr><td>3</td><td><b>Routing</b></td><td>Assign destination + confidence per item</td></tr>
+        <tr><td>4</td><td><b>Kanban</b></td><td>Generate <code>Inbox/IN-review-&lt;date&gt;.md</code></td></tr>
+        <tr><td>5</td><td><b>Diff + confirm</b></td><td>Exact changes, then confirm</td></tr>
+        <tr><td>6</td><td><b>Level 10</b></td><td>Segue · Scorecard · Rocks · Headlines · Issues</td></tr>
+      </table>
+      <div class="btn-row">
+        <button class="btn" onclick="nav('bd')">Start brain dump →</button>
+        <button class="btn ghost" onclick="if(confirm('Clear all local data?')){localStorage.removeItem(KEY);location.reload();}">Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="bd">
+    <div class="card">
+      <h2>1 · Brain dump</h2>
+      <p class="sub">What happened this week? Status of projects and people, anything on your mind, directional thoughts. Stream of consciousness is fine.</p>
+      <textarea id="braindump" rows="12" placeholder="Paste your voice note or type your brain dump…"></textarea>
+      <div class="btn-row"><button class="btn" onclick="nav('ins')">Next: inbox items →</button></div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="ins">
+    <div class="card">
+      <h2>2 · Inbox items</h2>
+      <p class="sub">Paste up to <span class="batchlbl">20</span> items, one per line.</p>
+      <textarea id="raw" rows="12" placeholder="- [ ] Buy a new laptop stand&#10;- [ ] Call Marcus re-review&#10;- [ ] Learn Rust"></textarea>
+      <div class="btn-row">
+        <button class="btn" onclick="loadItems()">Load items →</button>
+        <button class="btn ghost" onclick="loadSample()">Load sample</button>
+      </div>
+      <div id="routeArea" style="display:none;margin-top:20px">
+        <h2>3 · Route each item</h2>
+        <p class="sub">Pick destination + confidence each. <b>Smart suggest</b> pre-fills from keywords.</p>
+        <div id="rw"></div>
+        <div class="btn-row">
+          <button class="btn" onclick="buildTable()">Build routing table →</button>
+          <button class="btn ghost" onclick="suggestAll()">Smart suggest</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="tbl">
+    <div class="card">
+      <h2>4 · Routing table</h2>
+      <p class="sub">Review — this flows into the kanban board and diff.</p>
+      <table class="tbl"><thead><tr><th>#</th><th>Item</th><th>Destination</th><th>Confidence</th></tr></thead>
+        <tbody id="tblBody"></tbody></table>
+      <div class="btn-row">
+        <button class="btn" onclick="nav('kan')">Generate kanban →</button>
+        <button class="btn ghost" onclick="nav('ins')">↺ Edit routing</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="kan">
+    <div class="card">
+      <h2>5 · Kanban board</h2>
+      <p class="sub">Snapshot for <code>Inbox/IN-review-&lt;date&gt;.md</code> — a new file, never overwrites In.md.</p>
+      <div class="out-head"><h4>📋 Markdown (Obsidian Kanban)</h4><button class="btn sm ghost" onclick="copyEl('kanbanOut')">Copy</button></div>
+      <div class="dd" id="kanbanOut"></div>
+      <div class="btn-row"><button class="btn" onclick="renderDiff();nav('di')">Next: diff →</button></div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="di">
+    <div class="card">
+      <h2>6 · Diff preview + confirm</h2>
+      <p class="sub">Exact changes. This page never writes to your vault — you apply it in Obsidian.</p>
+      <div class="out-head"><h4>📄 DIFF PREVIEW — <span class="kdate"></span></h4><button class="btn sm ghost" onclick="copyEl('diffOut')">Copy</button></div>
+      <div class="dd" id="diff"></div>
+      <div class="confbox" onclick="toggleChk()">
+        <input type="checkbox" id="confChk"><label for="confChk">I confirm these edits — show final apply list</label>
+      </div>
+      <div id="applyArea" style="display:none;margin-top:18px">
+        <h3>✅ Final apply list</h3>
+        <div class="out-head"><h4>✍ Checklist</h4><button class="btn sm ghost" onclick="copyEl('apply')">Copy</button></div>
+        <div class="dd" id="apply"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="rev">
+    <div class="card">
+      <h2>7 · List review</h2>
+      <p class="sub">Review <code>GTD/NextActions/next.md</code>. Per item: keep | done | someday | delete | reschedule.</p>
+      <textarea id="listTxt" rows="10" placeholder="One item per line, optionally suffixed &#10;- [ ] Follow up on negotiation | keep"></textarea>
+      <div class="btn-row"><button class="btn" onclick="renderList()">Build list review →</button></div>
+      <div class="out-head" style="margin-top:12px"><h4>Markdown</h4><button class="btn sm ghost" onclick="copyEl('listOut')">Copy</button></div>
+      <div class="dd" id="listOut"></div>
+      <div class="btn-row"><button class="btn" onclick="nav('l10')">Next: Level 10 →</button></div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="l10">
+    <div class="card">
+      <h2>8 · Level 10 roll-up <span style="font-weight:400;font-size:12px;color:#5b6779">(15 min)</span></h2>
+      <div class="grid2">
+        <div><label>Segue — one good thing</label><input id="seg" type="text" placeholder="Signed the deal, a win…"></div>
+        <div><label>Headlines (2–3)</label><input id="heads" type="text" placeholder="comma separated"></div>
+      </div>
+      <h3>Scorecard — 6 stars</h3>
+      <table class="tbl" id="sc"><tbody>
+        <tr><td><input type="text" value="Star 1"></td><td><select><option>GREEN</option><option>YELLOW</option><option>RED</option></select></td></tr>
+      </tbody></table>
+      <div class="btn-row"><button class="btn ghost sm" onclick="addScore()">+ star</button></div>
+      <h3>Rocks — current quarter</h3>
+      <table class="tbl" id="rk"><thead><tr><th>Rock</th><th>Status</th><th>%</th></tr></thead><tbody></tbody></table>
+      <div class="btn-row">
+        <button class="btn ghost sm" onclick="addRock()">+ rock</button>
+        <button class="btn ghost sm" onclick="loadRocks()">Load CSI rocks</button>
+      </div>
+      <h3>Issues (IDS)</h3><textarea id="iss" rows="3" placeholder="- [blocker] — [cause] — [date]"></textarea>
+      <h3>This week's focus</h3><textarea id="foc" rows="3" placeholder="- [ ] To-do — owner — due"></textarea>
+      <div class="btn-row"><button class="btn" onclick="renderL10()">Generate Level 10 →</button></div>
+      <div class="out-head" style="margin-top:18px"><h4>📄 LEVEL 10 — Week of <span class="kdate"></span></h4><button class="btn sm ghost" onclick="copyEl('l10')">Copy</button></div>
+      <div class="dd" id="l10"></div>
+    </div>
+  </section>
+
+  <footer>WeeklyD · no server · data stays local.</footer>
+</main>
+
+<button class="fab btn ghost" onclick="exportAll()">⤓ Export .md</button>
+
+<script>
+'use strict';
+const KEY='weeklyd.v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+const DEST=[
+ ['today','Today → GTD/YYYY-MM-DD.md','GTD/YYYY-MM-DD.md'],
+ ['next','Next Actions','GTD/NextActions/next.md'],
+ ['int','@internet','GTD/NextActions/2.@internet.md'],
+ ['ph','@philly','GTD/NextActions/3.@philly.md'],
+ ['tsq','@tsq','GTD/NextActions/4.@tsq.md'],
+ ['think','@thinking','GTD/NextActions/6.@thinking.md'],
+ ['errands','@errands','GTD/NextActions/7.@errands.md'],
+ ['phone','@phone','GTD/NextActions/9.@phone.md'],
+ ['sixth','6th St','GTD/NextActions/10.6thst.md'],
+ ['H1','HS · Finalize processes','GTD/Projects10KftCurrentQuarter/HS/fk-procs.md'],
+ ['H2','HS · Sell key brands','GTD/Projects10KftCurrentQuarter/HS/sell-brands.md'],
+ ['H3','HS · Value models','GTD/Projects10KftCurrentQuarter/HS/value-models.md'],
+ ['H4','HS · Optimize HR','GTD/Projects10KftCurrentQuarter/HS/optimize-hr.md'],
+ ['H5','HS · Optimize finances','GTD/Projects10KftCurrentQuarter/HS/optimize-finances.md'],
+ ['H6','HS · Utilize tools','GTD/Projects10KftCurrentQuarter/HS/utilize-tools.md'],
+ ['W1','Waz · Network','GTD/Projects10KftCurrentQuarter/Waz/network.md'],
+ ['W2','Waz · Education','GTD/Projects10KftCurrentQuarter/Waz/education.md'],
+ ['W3','Waz · Finances','GTD/Projects10KftCurrentQuarter/Waz/finances.md'],
+ ['W4','Waz · Nest','GTD/Projects10KftCurrentQuarter/Waz/nest.md'],
+ ['W5','Waz · Paperwork','GTD/Projects10KftCurrentQuarter/Waz/paperwork.md'],
+ ['nq','Next-quarter','GTD/Projects10KftNextQuarter/'],
+ ['wait','Waiting For','GTD/General/Waitingfor.md'],
+ ['stars','6 stars','GTD/General/6stars.md'],
+ ['dlread','DL / Read / Review','GTD/General/Downloadreadreview.md'],
+ ['listen','Listen','GTD/General/Listen.md'],
+ ['bargain','Pickup at bargain','GTD/General/Pickupatbargain.md'],
+ ['tick','Tickler [date]','GTD/General/Tickler.md'],
+ ['horiz','Horizons of focus','GTD/General/HorizonsofFocus.md'],
+ ['agF','Agenda · Fanm','GTD/Agenda/Fanm.md'],
+ ['agJ','Agenda · Jeffie','GTD/Agenda/Jeffie.md'],
+ ['agN','Agenda · Norah','GTD/Agenda/Norah.md'],
+ ['agS','Agenda · Salta','GTD/Agenda/Salta.md'],
+ ['cWin','Chk · Winning day','GTD/Checklists/Winningday.md'],
+ ['cGro','Chk · Grocery','GTD/Checklists/Grocery.md'],
+ ['cBill','Chk · Reccuring bills','GTD/Checklists/Reccuringbills.md'],
+ ['cOff','Chk · Off day','GTD/Checklists/Offday.md'],
+ ['nonp','Non-project','GTD/Non-project/'],
+ ['sweek','Someday · weekly','GTD/SomedayMaybe/Someday2bereviewedweekly.md'],
+ ['maybe','Maybe','GTD/SomedayMaybe/maybe.md'],
+ ['bucket','Bucket list','GTD/SomedayMaybe/bucketlist.md'],
+ ['ref','Reference','Reference/'],
+ ['aia','AIA · agent AINT',''],
+ ['delete','Delete','']
+];
+const DESTM={};DEST.forEach(d=>DESTM[d[0]]={label:d[1],path:d[2]});
+const PANELS=['intro','bd','ins','tbl','kan','di','rev','l10'];
+const STEP_LABELS=['Home','Brain dump','Inbox','Table','Kanban','Diff','List','L10'];
+const ROCKS=[['HS · Finalize processes','On track',55],['HS · Sell key brands','On track',30],
+ ['HS · Value models','On track',10],['HS · Optimize HR','Queue',0],['HS · Optimize finances','On track',40],
+ ['HS · Utilize tools','At risk',25],['Waz · Network','On track',20],['Waz · Education','On track',35]];
+
+const S={panel:'intro',date:new Date().toISOString().slice(0,10),batch:20,items:[],raw:'',dump:'',
+ itemsInit:false, listTxt:'',seg:'',heads:'',iss:'',foc:'',score:[],rocks:[]};
+
+function today(){return new Date().toISOString().slice(0,10);}
+function kdate(){return $('revDate').value||S.date;}
+function stamp(){const s=$('saveState');if(s)s.textContent='saved '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
+
+function save(){
+  collectRows();
+  S.date=$('revDate').value;S.batch=+$('batch').value||20;S.dump=$('braindump').value;
+  S.raw=$('raw').value;S.listTxt=$('listTxt').value;S.seg=$('seg').value;S.heads=$('heads').value;
+  S.iss=$('iss').value;S.foc=$('foc').value;
+  try{localStorage.setItem(KEY,JSON.stringify(S));stamp();}catch(e){}
+}
+function load(){
+  try{const o=JSON.parse(localStorage.getItem(KEY));if(o)Object.assign(S,o);}catch(e){}
+  $('revDate').value=S.date;$('batch').value=S.batch;$('braindump').value=S.dump;$('raw').value=S.raw;
+  $('listTxt').value=S.listTxt;$('seg').value=S.seg;$('heads').value=S.heads;$('iss').value=S.iss;$('foc').value=S.foc;
+  if(S.items.length)drawRows();
+}
+
+function renderSteps(){
+  const ns=$('steps');ns.innerHTML='';
+  PANELS.forEach((p,i)=>{
+    const b=document.createElement('button');
+    b.innerHTML=`<span class="n">${i+1}</span>${STEP_LABELS[i]}`;
+    b.className=(S.panel===p?'active':'');
+    b.onclick=()=>nav(p);ns.appendChild(b);
+  });
+}
+function nav(p){
+  save();S.panel=p;
+  document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.dataset.panel===p));
+  renderSteps();
+  document.querySelectorAll('.kdate,.batchlbl').forEach(e=>e.textContent=(e.id==='batchLbl'||e.className==='batchlbl')?S.batch: kdate());
+  if(p==='kan')renderKanban();if(p==='di')renderDiff();if(p==='rev')renderList();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function loadItems(){
+  const items=$('raw').value.split('\n').map(l=>l.replace(/^[-•*]\s*(\[.?\]\s*)?/,'').trim()).filter(Boolean);
+  S.items=items.map(t=>({text:t,dest:'',conf:''}));
+  drawRows();$('routeArea').style.display='block';save();
+}
+function loadSample(){
+  $('raw').value='Buy backup monitor\nCall Marcus re final deal\nListen to podcast ep 37\nRead the roof guide\nFile Q2 with accountant\nWaiting on DC quote\nAutomate lead report via agent\nFollow up with Jeffie next week\nSketch meetup talk\nBucket dinner ideas'.replace(/\n/g,'\n');
+  loadItems();
+}
+function smart(t){
+  const s=(t||'').toLowerCase();
+  if(/waiting|await|blocked|quot/.test(s))return'wait';
+  if(/call|email|follow|text|ping|reach/.test(s))return'next';
+  if(/buy|purchase|order|pick|bargain|amazon/.test(s))return'bargain';
+  if(/listen|podcast|episode|watch/.test(s))return'listen';
+  if(/read|article|research|review|guide|tutorial|download/.test(s))return'dlread';
+  if(/automate|draft|script|api|mcp|agent|report|process/.test(s))return'aia';
+  if(/today|asap|urgent|deadline/.test(s))return'today';
+  if(/milk|eggs|veggies|grocery|food/.test(s))return'cGro';
+  if(/rent|bill|mortgage|insurance/.test(s))return'cBill';
+  if(/someday|maybe|bucket|eventual/.test(s))return'sweek';
+  return'maybe';}
+function suggestAll(){S.items.forEach(r=>{r.dest=smart(r.text);r.conf=(['maybe','sweek'].includes(r.dest))?'low':'medium';});drawRows();save();}
+function drawRows(){
+  const w=$('rw');w.innerHTML='';
+  S.items.forEach((r,i)=>{
+    const line=document.createElement('div');line.className='rc';
+    line.innerHTML=`<input data-i="${i}" data-k="text" type="text" value="${esc(r.text)}">`+
+      `<select data-i="${i}" data-k="dest"><option value="">— pick —</option>${DEST.map(d=>`<option value="${d[0]}"${d[0]===r.dest?' selected':''}>${esc(d[1])}</option>`).join('')}</select>`+
+      `<select data-i="${i}" data-k="conf"><option value="">conf</option><option value="high"${r.conf==='high'?' selected':''}>high</option><option value="medium"${r.conf==='medium'?' selected':''}>medium</option><option value="low"${r.conf==='low'?' selected':''}>low</option></select>`;
+    w.appendChild(line);
+  });
+  w.querySelectorAll('input,select').forEach(el=>{
+    el.addEventListener('change',()=>{const i=+el.dataset.i;S.items[i][el.dataset.k]=el.value;save();});});
+}
+function collectRows(){
+  const w=$('rw');if(!w||!w.children.length)return;
+  w.querySelectorAll('.rc').forEach((el,i)=>{
+    if(!S.items[i])return;
+    const inp=el.querySelector('input');const sel=el.querySelectorAll('select');
+    S.items[i].text=inp?inp.value:S.items[i].text;
+    S.items[i].dest=sel[0]?sel[0].value:S.items[i].dest;
+    S.items[i].conf=sel[1]?sel[1].value:S.items[i].conf;
+  });
+}
+function buildTable(){
+  save();
+  const tb=$('tblBody');tb.innerHTML='';
+  S.items.forEach((r,i)=>{
+    const tr=document.createElement('tr');
+    const d=DEST.find(x=>x[0]===r.dest);
+    tr.innerHTML=`<td>${i+1}</td><td>${esc(r.text)}</td><td>${d?esc(d[1]):'—'}</td><td><span class="conf conf-${r.conf}">${esc(r.conf)}</span></td>`;
+    tb.appendChild(tr);});
+  nav('tbl');
+}
+function renderKanban(){
+  const cols=[['🔴 Today','today'],['🟡 This week','next'],['🟠 Current quarter','H1'],['⏳ Waiting','wait'],
+    ['💤 Someday','sweek'],['🤖 AIA','aia'],['🛒 Bargain','bargain'],['🎧 Listen','listen'],['📚 DL/Read','dlread'],
+    ['📅 Tickler','tick'],['🗑 Delete','delete']];
+  const cells={};cols.forEach(c=>cells[c[1]]=c[0]);
+  const by={};cols.forEach(c=>by[c[0]]=[]);
+  S.items.forEach(it=>{
+    const k=cells[it.dest];
+    if(k){by[k].push(it.text);}
+    else if(it.dest){by['📥 Unrouted']=by['📥 Unrouted']||[];by['📥 Unrouted'].push(it.text+' ('+it.dest+')');}
+    else {by['📥 Unrouted']=by['📥 Unrouted']||[];by['📥 Unrouted'].push(it.text);}
+  });
+  if(by['📥 Unrouted']&&!cols.some(c=>c[0]==='📥 Unrouted'))cols.push(['📥 Unrouted','']);
+  let md=`# IN Review — ${kdate()}\n---\nkanban-plugin: board\n---\n\n`;
+  cols.forEach(c=>{md+=`## ${c[0]}\n`;(by[c[0]]||[]).forEach(t=>md+=`- [ ] ${t}\n`);md+='\n';});
+  md+='***\n\n## Archive\n\n- [ ] done\n\n%% kanban:settings\n{"kanban-plugin":"board","list-collapse":['+cols.map(()=>'false').join(',')+']}\n%%';
+  $('kanbanOut').textContent=md;
+}
+function renderDiff(){
+  const rows=S.items.filter(r=>r.dest&&r.dest!=='delete');
+  const lines=[`=== DIFF PREVIEW — ${kdate()} ===`,'','FILES TO BE CREATED:',
+    `+ Inbox/IN-review-${kdate()}.md  (kanban board)`, `+ Level 10 — Week of ${kdate()}.md`,''];
+  lines.push(
+    'ARCHIVE COPIES TO CREATE:',`  + GTD/Archive/${kdate()}_In.md`,`  + GTD/Archive/${kdate()}_routing-staging.md`,`  + GTD/Archive/${kdate()}_next.md`,'',
+    'REMOVALS FROM In.md:');
+  rows.forEach(r=>lines.push(`  - [ ] ${r.text}`));
+  lines.push('','ADDITIONS TO LISTS:');
+  rows.forEach(r=>lines.push(`  + [${(DESTM[r.dest]&&DESTM[r.dest].path)||r.dest}] ${r.text}  [${r.conf}]`));
+  lines.push('','=== END ===');
+  $('diff').textContent=lines.join('\n');
+  toggleChk(true);
+  if($('confChk').checked)renderApply();
+}
+function toggleChk(force){
+  const c=$('confChk');if(force===undefined)c.checked=!c.checked;
+  $('applyArea').style.display=c.checked?'block':'none';
+  if(c.checked)renderApply();
+}
+function renderApply(){
+  const rows=S.items.filter(r=>r.dest&&r.dest!=='delete');
+  const aiAll=S.items.filter(r=>r.dest==='aia');
+  const L=[`# Apply — ${today()}`,'','1. Archive (Obsidian, before edits):',
+    `- [ ] Inbox/In.md → GTD/Archive/${today()}_In.md`,`- [ ] routing-staging.md → GTD/Archive/${today()}_routing-staging.md`,'',
+    '2. Create Inbox/IN-review-'+today()+'.md (copy Kanban tab)','',
+    '3. Remove from In.md:',...rows.map(r=>`  - [ ] ${r.text}`),'',
+    '4. Append to destinations:',...rows.map(r=>`  + ${(DESTM[r.dest]&&DESTM[r.dest].path)||r.dest} :: ${r.text}`),
+    ...(aiAll.length?['','5. AIA frontmatter:',...aiAll.map(r=>`  ---\ntags: ["task"]\ntitle: ${r.text}\nstatus: todo\nAIA: true\nagent: AINT\n---`)]:[]),
+    ...(S.items.some(r=>r.dest==='delete')?['','6. Confirm deletes (no file write):',...S.items.filter(r=>r.dest==='delete').map(r=>`  - ${r.text}`)]:[])
+  ].join('\n');
+  $('apply').textContent=L;
+}
+function renderList(){
+  const items=$('listTxt').value.split('\n').map(l=>l.trim()).filter(Boolean);
+  $('listOut').textContent=items.map(t=>`- [ ] ${t}`).join('\n')||'(nothing yet)';
+}
+function addScore(){
+  const tb=$('sc').querySelector('tbody');const n=tb.children.length+1;
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td><input type="text" value="Star ${n}"></td><td><select><option>GREEN</option><option>YELLOW</option><option>RED</option></select></td>`;
+  tb.appendChild(tr);
+}
+function addRock(){
+  const tb=$('rk').querySelector('tbody');const tr=document.createElement('tr');
+  tr.innerHTML=`<td><input type="text" placeholder="Rock"></td><td><select><option>On track</option><option>At risk</option><option>Off track</option><option>Complete</option></select></td><td><input type="number" placeholder="%"></td>`;
+  tb.appendChild(tr);
+}
+function loadRocks(){
+  const tb=$('rk').querySelector('tbody');
+  tb.innerHTML=ROCKS.map(r=>`<tr><td><input value="${esc(r[0])}"></td><td><select><option>${r[1]}</option><option>On track</option><option>At risk</option><option>Off track</option><option>Complete</option></select></td><td><input type="number" value="${r[2]}"></td></tr>`).join('');
+}
+function renderL10(){
+  const seg=$('seg').value||'(add using Segue)';
+  const heads=$('heads').value;
+  const scores=[...$('sc').querySelectorAll('tbody tr')].map(tr=>{const cs=tr.querySelectorAll('input,select');
+    return {name:cs[0].value.trim(),st:cs[1].value};}).filter(x=>x.name);
+  const rocks=[...$('rk').querySelectorAll('tbody tr')].map(tr=>{const cs=tr.querySelectorAll('input,select');
+    return {name:cs[0].value.trim(),st:cs[1]?cs[1].value:'',p:(cs[2]&&cs[2].value)||''};}).filter(x=>x.name);
+  const iss=$('iss').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const foc=$('foc').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  let md='# Level 10 — Week of '+kdate()+'\n\n## Segue\n'+seg+'\n\n## Scorecard\n'+(scores.map(x=>'| '+x.name+' | '+x.st+' |').join('\n')||'_n/a_')+'\n\n## Rocks\n'+(rocks.map(x=>'| '+x.name+' | '+x.p+'% | '+x.st+' |').join('\n')||'_n/a_')+'\n\n## Headlines\n'+(heads?heads:'_empty_')+'\n\n## Issues\n'+(iss.map(x=>'- '+x).join('\n')||'_none_')+'\n\n## Focus\n'+(foc.map(x=>'- '+x).join('\n')||'_none_')+'\n';
+  $('l10').textContent=md;
+}
+
+function copyEl(id){const el=$(id);if(!el)return;const ta=document.createElement('textarea');ta.value=el.textContent;
+  document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();alert('Copied '+id);}
+function exportAll(){
+  const parts=[];
+  [['kanbanOut','Kanban'],['diff','Diff'],['apply','Apply'],['listOut','List'],['l10','Level 10']].forEach(([id,n])=>{
+    const el=$(id);if(el&&el.textContent.trim())parts.push('## '+n+'\n\n'+el.textContent);});
+  const blob=new Blob([parts.join('\n\n---\n\n')],{type:'text/markdown'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='weekly-review-'+today()+'.md';a.click();
+}
+
+$('revDate').addEventListener('change',save);
+$('batch').addEventListener('change',save);
+$('braindump').addEventListener('input',save);
+$('raw').addEventListener('input',save);
+$('listTxt').addEventListener('input',save);
+$('seg').addEventListener('input',save);
+$('heads').addEventListener('input',save);
+$('iss').addEventListener('input',save);
+$('foc').addEventListener('input',save);
+$('confChk').addEventListener('change',()=>toggleChk(true));
+
+(function(){load();renderSteps();nav('intro');})();
+</script>
+</body>
+</html>
