@@ -7,140 +7,174 @@
 <style>
 :root{
   --ink:#1c2536;--muted:#5b6779;--line:#dbe2ec;--bg:#f4f6fa;--card:#fff;--accent:#2f6fed;
-  --ok:#1a9f5c;--warn:#c9820e;--bad:#d83a3a;--low:#98a2b3;
+  --ok:#1a9f5c;--warn:#c9820e;--bad:#d83a3a;--low:#98a2b3;--rec:#e83838;
 }
 *{box-sizing:border-box}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:0;line-height:1.5}
-header{background:var(--card);border-bottom:1px solid var(--line);padding:14px 22px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50}
 .logo{font-weight:800;font-size:20px;color:var(--accent)}.logo span{color:var(--ink)}
 .subhead{color:var(--muted);font-size:13px;flex:1}
-.save-note{font-size:12px;color:var(--low)}
-main{max-width:960px;margin:0 auto;padding:22px 22px 80px}
+.save-note{font-size:11px;color:var(--low)}
+.header-actions{display:flex;gap:8px;align-items:center}
+.icon-btn{width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .15s}
+.icon-btn:hover{border-color:var(--accent);background:#eef4ff}
+main{max-width:980px;margin:0 auto;padding:20px 20px 90px}
 /* screen nav */
-.screennav{display:flex;gap:8px;margin-bottom:22px}
+.screennav{display:flex;gap:8px;margin-bottom:18px}
 .screennav button{
-  flex:1;padding:12px 16px;border:2px solid var(--line);background:var(--card);border-radius:10px;
-  font-size:14px;font-weight:600;cursor:pointer;transition:all .15s;text-align:left
+  flex:1;padding:10px 14px;border:2px solid var(--line);background:var(--card);border-radius:10px;
+  font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;text-align:left
 }
-.screennav button .n{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;
-  background:var(--bg);border-radius:50%;font-size:12px;margin-right:8px;color:var(--muted)}
+.screennav button .n{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;
+  background:var(--bg);border-radius:50%;font-size:11px;margin-right:8px;color:var(--muted)}
 .screennav button.active{border-color:var(--accent);background:#eef4ff}
 .screennav button.active .n{background:var(--accent);color:#fff}
-.screennav button .hint{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:2px}
+.screennav button .hint{display:block;font-size:10px;color:var(--muted);font-weight:400;margin-top:1px}
+.screennav button .badge{margin-left:auto;background:var(--accent);color:#fff;font-size:10px;padding:1px 7px;border-radius:10px;float:right;margin-top:2px}
 .screen{display:none}
 .screen.active{display:block}
 /* cards */
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:18px}
-.card h2{margin:0 0 6px;font-size:17px}
-.card h3{margin:18px 0 8px;font-size:14px}
-.sub{color:var(--muted);font-size:13px;margin:0 0 14px}
-label{display:block;font-size:12px;font-weight:600;margin:12px 0 4px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:16px}
+.card h3{margin:16px 0 8px;font-size:13px}
+.sub{color:var(--muted);font-size:12px;margin:0 0 12px}
+label{display:block;font-size:11px;font-weight:600;margin:10px 0 3px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
 input[type=text],input[type=date],input[type=number],textarea,select{
-  width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:7px;font-size:14px;background:#fff;font-family:inherit}
+  width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:7px;font-size:13px;background:#fff;font-family:inherit}
 textarea:focus,input:focus,select:focus{outline:none;border-color:var(--accent)}
 textarea{resize:vertical;font-family:inherit}
 /* buttons */
-.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .btn{
-  padding:10px 18px;border:none;border-radius:8px;background:var(--accent);color:#fff;
-  font-size:14px;font-weight:600;cursor:pointer;transition:filter .15s;font-family:inherit
-}
+  padding:9px 16px;border:none;border-radius:8px;background:var(--accent);color:#fff;
+  font-size:13px;font-weight:600;cursor:pointer;transition:filter .15s;font-family:inherit}
 .btn:hover{filter:brightness(1.1)}
 .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
 .btn.ghost:hover{background:#eef4ff}
-.btn.sm{padding:6px 12px;font-size:12px}
-.btn.big{padding:14px 28px;font-size:16px}
+.btn.sm{padding:5px 10px;font-size:11px}
+.btn.big{padding:12px 24px;font-size:15px}
 .btn.apply{background:var(--ok)}
-.btn.apply:hover{filter:brightness(1.05)}
+.btn.rec{background:var(--rec)}
+.btn.rec.on{animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,56,56,.5)}50%{box-shadow:0 0 0 8px rgba(232,56,56,0)}}
+.btn:disabled{opacity:.5;cursor:not-allowed}
 /* capture layout */
-.capture-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.capture-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:700px){.capture-grid{grid-template-columns:1fr}}
-.notice{background:#fff8e7;border:1px solid #f0dca0;border-radius:8px;padding:12px 14px;font-size:13px;margin:10px 0}
-.notice.warn{background:#fff0f0;border-color:#e9b5b5}
+/* voice recorder */
+.voice-box{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fafbfd;margin-bottom:12px}
+.voice-box.recording{border-color:var(--rec);background:#fff5f5}
+.voice-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.voice-status{font-size:12px;color:var(--muted);flex:1}
+.voice-status.rec{color:var(--rec);font-weight:600}
+.voice-timer{font-family:monospace;font-size:13px;color:var(--muted)}
+.voice-waves{display:flex;gap:3px;align-items:center;height:28px;flex:1;justify-content:center}
+.voice-waves span{display:block;width:3px;background:var(--accent);border-radius:2px;transition:height .15s}
+.voice-waves.rec span{background:var(--rec);animation:wave .6s ease-in-out infinite alternate}
+@keyframes wave{0%{height:4px}100%{height:22px}}
+.voice-actions{display:flex;gap:8px;margin-top:10px}
+.voice-actions textarea{font-size:12px}
+.notice{background:#fff8e7;border:1px solid #f0dca0;border-radius:8px;padding:10px 12px;font-size:12px;margin:8px 0}
+/* settings modal */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(28,37,54,.45);z-index:200;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal{background:var(--card);border-radius:14px;padding:24px;width:420px;max-width:90vw;box-shadow:0 12px 40px rgba(0,0,0,.18)}
+.modal h3{margin:0 0 4px;font-size:16px}
+.modal .sub{margin-bottom:16px}
+.modal label{text-transform:none;letter-spacing:0;font-size:12px;margin-top:12px}
+.modal input[type=password],.modal input[type=text]{font-family:monospace;font-size:12px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
 /* decide — rows */
 .drow{
-  display:grid;grid-template-columns:28px 1fr 1.4fr auto auto;gap:10px;align-items:center;
-  padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;background:var(--card);
+  display:grid;grid-template-columns:24px 1fr 1.3fr auto auto;gap:8px;align-items:center;
+  padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;background:var(--card);
   transition:border-color .12s
 }
 .drow:hover{border-color:var(--accent)}
 .drow.focus{border-color:var(--accent);box-shadow:0 0 0 2px #eef4ff}
-.drow.num{background:var(--bg);text-align:center;color:var(--muted);font-size:12px;font-weight:700;border-radius:6px;padding:4px 0}
-.drow input,.drow select{margin:0;font-size:13px;padding:7px 9px}
-.drow .shortcut{font-size:11px;color:var(--accent);font-weight:700;cursor:pointer;white-space:nowrap}
+.drow.num{background:var(--bg);text-align:center;color:var(--muted);font-size:11px;font-weight:700;border-radius:5px;padding:3px 0}
+.drow input,.drow select{margin:0;font-size:12px;padding:6px 8px}
+.drow .shortcut{font-size:10px;color:var(--accent);font-weight:700;cursor:pointer;white-space:nowrap;min-width:14px;text-align:center}
 .drow .shortcut:hover{text-decoration:underline}
 .drow .text-input{font-weight:500}
-.drow.auto{opacity:.7}
+.drow.auto{opacity:.65}
 .drow.auto:hover{opacity:1}
-.confbadge{font-size:11px;padding:2px 7px;border-radius:10px;font-weight:700;text-transform:uppercase}
+.confbadge{font-size:10px;padding:1px 6px;border-radius:10px;font-weight:700;text-transform:uppercase}
 .confbadge.high{background:#e3f5ec;color:var(--ok)}
 .confbadge.medium{background:#fff4df;color:var(--warn)}
 .confbadge.low{background:#f0f0f0;color:var(--low)}
-/* exceptions */
-.exceptions-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.exceptions-head .count{font-size:13px;color:var(--muted)}
-.kbd{display:inline-block;background:var(--bg);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 6px;font-size:11px;font-family:monospace}
+.exceptions-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.exceptions-head .count{font-size:12px;color:var(--muted)}
+.kbd{display:inline-block;background:var(--bg);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 5px;font-size:10px;font-family:monospace}
+/* batch nav */
+.batch-nav{display:flex;align-items:center;gap:12px;margin:12px 0;padding:10px 12px;background:#fafbfd;border:1px solid var(--line);border-radius:8px}
+.batch-nav .info{font-size:12px;color:var(--muted);flex:1}
+.batch-nav .info b{color:var(--ink)}
+/* capacity bar */
+.cap{display:flex;align-items:center;gap:8px;margin-top:10px}
+.cap .bar{flex:1;height:6px;background:var(--bg);border-radius:3px;overflow:hidden}
+.cap .fill{height:100%;background:var(--accent);transition:width .3s}
+.cap .fill.over{background:var(--bad)}
+.cap .label{font-size:11px;color:var(--muted);white-space:nowrap}
+/* toggle */
+.toggle-row{display:flex;align-items:center;gap:10px;margin:10px 0}
+.switch{position:relative;width:36px;height:20px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:var(--line);border-radius:20px;cursor:pointer;transition:.2s}
+.slider:before{content:"";position:absolute;height:14px;width:14px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked+.slider{background:var(--accent)}
+.switch input:checked+.slider:before{transform:translateX(16px)}
+.hint-line{font-size:11px;color:var(--low);margin-top:6px}
 /* commit screen */
-.commit-section{margin-bottom:18px}
-.commit-section h3{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
-.commit-section .pill{background:var(--bg);color:var(--muted);font-size:12px;padding:2px 10px;border-radius:10px}
-.dest-group{margin-bottom:14px}
-.dest-group h4{margin:0 0 6px;font-size:13px;color:var(--accent)}
+.commit-section{margin-bottom:14px}
+.commit-section h3{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:8px}
+.commit-section .pill{background:var(--bg);color:var(--muted);font-size:11px;padding:1px 8px;border-radius:10px}
+.dest-group{margin-bottom:12px}
+.dest-group h4{margin:0 0 4px;font-size:12px;color:var(--accent)}
 .dest-group ul{list-style:none;padding:0;margin:0}
-.dest-group li{padding:5px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.dest-group li{padding:4px 0;border-bottom:1px dashed var(--line);font-size:12px}
 .dest-group li:last-child{border-bottom:none}
-.dest-group li .via{font-size:11px;color:var(--low);margin-left:6px}
-.empty-hint{color:var(--low);font-size:13px;font-style:italic}
+.dest-group li .via{font-size:10px;color:var(--low);margin-left:5px}
+.empty-hint{color:var(--low);font-size:12px;font-style:italic}
 /* summary cards */
-.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px}
-.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
-.sum .n{font-size:26px;font-weight:800;color:var(--accent)}
-.sum .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.sum .n{font-size:22px;font-weight:800;color:var(--accent)}
+.sum .l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;margin-top:2px}
 /* output */
-.out-head{display:flex;justify-content:space-between;align-items:center;margin:16px 0 6px}
-.out-head h4{margin:0;font-size:13px}
+.out-head{display:flex;justify-content:space-between;align-items:center;margin:14px 0 5px}
+.out-head h4{margin:0;font-size:12px}
 .dd{
-  background:#1c2536;color:#d7deea;border-radius:8px;padding:16px 18px;font-family:ui-monospace,Menlo,monospace;
-  font-size:12.5px;white-space:pre-wrap;max-height:480px;overflow:auto;line-height:1.6
-}
-.dd.wrap{word-break:break-word}
+  background:#1c2536;color:#d7deea;border-radius:8px;padding:14px 16px;font-family:ui-monospace,Menlo,monospace;
+  font-size:12px;white-space:pre-wrap;max-height:420px;overflow:auto;line-height:1.6}
 /* apply receipt */
-.receipt{background:#f0faf4;border:1px solid #bfe6cd;border-radius:10px;padding:18px;margin-top:16px}
-.receipt h3{margin:0 0 10px;color:var(--ok)}
-.receipt .step{margin-bottom:8px;font-size:13px}
+.receipt{background:#f0faf4;border:1px solid #bfe6cd;border-radius:10px;padding:16px;margin-top:14px}
+.receipt h3{margin:0 0 8px;color:var(--ok)}
+.receipt .step{margin-bottom:6px;font-size:12px}
 .receipt .step b{color:var(--ok)}
 /* toast */
 .toast{
   position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
-  background:var(--ink);color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;z-index:100;
+  background:var(--ink);color:#fff;padding:9px 18px;border-radius:8px;font-size:12px;z-index:100;
   opacity:0;transition:opacity .3s;pointer-events:none
 }
 .toast.show{opacity:1}
-/* capacity bar */
-.cap{display:flex;align-items:center;gap:10px;margin-top:12px}
-.cap .bar{flex:1;height:8px;background:var(--bg);border-radius:4px;overflow:hidden}
-.cap .fill{height:100%;background:var(--accent);transition:width .3s}
-.cap .fill.over{background:var(--bad)}
-.cap .label{font-size:12px;color:var(--muted);white-space:nowrap}
-/* toggle */
-.toggle-row{display:flex;align-items:center;gap:10px;margin:12px 0}
-.switch{position:relative;width:40px;height:22px;flex-shrink:0}
-.switch input{opacity:0;width:0;height:0}
-.slider{position:absolute;inset:0;background:var(--line);border-radius:22px;cursor:pointer;transition:.2s}
-.slider:before{content:"";position:absolute;height:16px;width:16px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.2s}
-.switch input:checked+.slider{background:var(--accent)}
-.switch input:checked+.slider:before{transform:translateX(18px)}
-/* hint line */
-.hint-line{font-size:12px;color:var(--low);margin-top:8px}
-footer{border-top:1px solid var(--line);margin-top:34px;padding:14px 0 4px;font-size:12px;color:#98a2b3;text-align:center}
-@media print{.screennav,.toast{display:none}}
+/* spinner */
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:12px 0 4px;font-size:11px;color:#98a2b3;text-align:center}
+@media print{.screennav,.toast,.header-actions{display:none}}
 </style>
 </head>
 <body>
 <header>
   <div class="logo">Weekly<span>D</span></div>
-  <span class="subhead">GTD sorting cockpit — capture, decide, commit</span>
+  <span class="subhead">GTD sorting cockpit</span>
   <span id="saveState" class="save-note">autosaved</span>
+  <div class="header-actions">
+    <button class="icon-btn" id="settingsBtn" title="Settings: Groq API key">⚙</button>
+  </div>
 </header>
 
 <main>
@@ -151,24 +185,35 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:14px 0 4px;font-
   <section class="screen active" data-screen="capture">
     <div class="card">
       <h2>1 · Capture</h2>
-      <p class="sub">Brain dump + inbox items in one place. Everything you need to clear your head and sort your inbox.</p>
+      <p class="sub">Speak or paste. Dump your brain and inbox here, then sort.</p>
+
+      <!-- VOICE RECORDER -->
+      <div class="voice-box" id="voiceBox">
+        <div class="voice-top">
+          <button class="btn rec" id="recBtn" onclick="toggleRecord()">🎤 Record</button>
+          <div class="voice-waves" id="voiceWaves"></div>
+          <span class="voice-timer" id="voiceTimer"></span>
+        </div>
+        <div class="voice-status" id="voiceStatus">Tap to record. Speech transcribes into your brain dump via Groq.</div>
+      </div>
+
       <div class="capture-grid">
         <div>
           <label for="braindump">Brain dump</label>
-          <textarea id="braindump" rows="10" placeholder="What happened this week? Status of projects and people, anything on your mind, directional thoughts. Stream of consciousness is fine."></textarea>
-          <div class="hint-line">Used as context for smart routing. Mention urgent items, people, projects.</div>
+          <textarea id="braindump" rows="8" placeholder="What happened this week? Status of projects and people, anything on your mind…"></textarea>
+          <div class="hint-line">Smart routing uses this as context. Mention urgent items, people, projects.</div>
         </div>
         <div>
           <label for="revDate">Review date</label>
           <input id="revDate" type="date">
-          <label for="batch">Inbox batch size</label>
-          <input id="batch" type="number" value="20" min="1" max="100">
+          <label for="batch">Batch size (items per pass)</label>
+          <input id="batch" type="number" value="25" min="5" max="100">
           <label for="raw">Inbox items — one per line</label>
-          <textarea id="raw" rows="6" placeholder="- [ ] Buy a new laptop stand&#10;- [ ] Call Marcus re final deal&#10;- [ ] Learn Rust"></textarea>
+          <textarea id="raw" rows="5" placeholder="Paste your inbox here, one item per line."></textarea>
         </div>
       </div>
       <div class="btn-row">
-        <button class="btn big" onclick="goDecide()">Sort items →</button>
+        <button class="btn big" id="sortBtn" onclick="goDecide()">Sort items →</button>
         <button class="btn ghost" onclick="loadSample()">Load sample</button>
         <button class="btn ghost" onclick="if(confirm('Clear all local data?')){localStorage.removeItem(KEY);location.reload();}">Reset</button>
       </div>
@@ -179,29 +224,38 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:14px 0 4px;font-
   <section class="screen" data-screen="decide">
     <div class="card">
       <h2>2 · Decide</h2>
-      <p class="sub">Review routing. High-confidence items are auto-sorted — focus only on the exceptions. Keyboard: <span class="kbd">↑</span><span class="kbd">↓</span> navigate, <span class="kbd">1</span>–<span class="kbd">9</span> quick-assign, <span class="kbd">Enter</span> confirm, <span class="kbd">Tab</span> skip.</p>
+      <p class="sub">Review routing. High-confidence items are auto-sorted — focus on exceptions. <span class="kbd">↑</span><span class="kbd">↓</span> navigate · <span class="kbd">1</span>–<span class="kbd">9</span> assign · <span class="kbd">Tab</span> skip.</p>
 
       <div class="toggle-row">
         <label class="switch"><input type="checkbox" id="autoSort" checked onchange="renderDecide()"><span class="slider"></span></label>
-        <span style="font-size:13px">Auto-route high-confidence items to background</span>
+        <span style="font-size:12px">Auto-route high-confidence items to background</span>
       </div>
 
       <div class="exceptions-head">
         <span class="count" id="decideCount"></span>
-        <div>
-          <button class="btn ghost sm" onclick="smartAll()">↻ Smart sort all</button>
-          <button class="btn ghost sm" onclick="clearRoutes()">✗ Clear routes</button>
+        <div style="display:flex;gap:6px">
+          <button class="btn ghost sm" onclick="smartAll()">↻ Smart sort</button>
+          <button class="btn ghost sm" onclick="clearRoutes()">✗ Clear</button>
         </div>
       </div>
 
       <div id="decideRows"></div>
 
+      <!-- batch navigation -->
+      <div class="batch-nav" id="batchNav" style="display:none">
+        <span class="info" id="batchInfo"></span>
+        <div style="display:flex;gap:6px">
+          <button class="btn ghost sm" id="prevBatch" onclick="changeBatch(-1)">← Prev</button>
+          <button class="btn sm" id="nextBatch" onclick="changeBatch(1)">Next batch →</button>
+        </div>
+      </div>
+
       <div class="cap">
-        <span class="label">Today capacity: <span id="todayCount">0</span>/3</span>
+        <span class="label">Today: <span id="todayCount">0</span>/3</span>
         <div class="bar"><div class="fill" id="todayBar" style="width:0%"></div></div>
       </div>
       <div class="cap">
-        <span class="label">This week: <span id="weekCount">0</span> items</span>
+        <span class="label">This week: <span id="weekCount">0</span></span>
         <div class="bar"><div class="fill" id="weekBar" style="width:0%"></div></div>
       </div>
 
@@ -215,7 +269,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:14px 0 4px;font-
   <section class="screen" data-screen="commit">
     <div class="card">
       <h2>3 · Commit</h2>
-      <p class="sub">Review the full plan, then apply. Everything is grouped by destination — one click archives, routes, and generates your weekly manifest.</p>
+      <p class="sub">Your plan, grouped by destination. Apply once, archive everything together.</p>
 
       <div class="summary-grid" id="summaryGrid"></div>
 
@@ -241,70 +295,87 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:14px 0 4px;font-
 
       <div id="applyReceipt" class="receipt" style="display:none"></div>
 
-      <div class="out-head" style="margin-top:24px"><h4>📄 Full manifest (copy to Obsidian)</h4>
+      <div class="out-head" style="margin-top:20px"><h4>📄 Full manifest (copy to Obsidian)</h4>
         <button class="btn sm ghost" onclick="copyEl('manifestOut')">Copy</button></div>
       <div class="dd" id="manifestOut"></div>
     </div>
   </section>
 </main>
 
+<!-- SETTINGS MODAL -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal">
+    <h3>Settings</h3>
+    <p class="sub">Your Groq API key is stored locally in this browser. It never leaves your machine.</p>
+    <label for="groqKey">Groq API key</label>
+    <input type="password" id="groqKey" placeholder="gsk_…">
+    <label for="groqModel">Model</label>
+    <select id="groqModel">
+      <option value="whisper-large-v3-turbo">whisper-large-v3-turbo (fast)</option>
+      <option value="whisper-large-v3">whisper-large-v3 (most accurate)</option>
+    </select>
+    <div class="modal-actions">
+      <button class="btn ghost" onclick="closeSettings()">Cancel</button>
+      <button class="btn" onclick="saveSettings()">Save</button>
+    </div>
+  </div>
+</div>
+
 <footer>WeeklyD · no server · data stays local · output applies in Obsidian</footer>
 <div class="toast" id="toast"></div>
 
 <script>
 'use strict';
-const KEY='weeklyd.v2';
-const $=id=>document.getElementById(id);
+const KEY='weeklyd.v3';const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
 /* ===================== DESTINATION REGISTRY ===================== */
-/* Each entry: [key, label, path, keywords, shortcut, description] */
 const DEST=[
-  ['today',"Today",'GTD/YYYY-MM-DD.md',['today','asap','urgent','due now','deadline today'],"1","Genuinely due today"],
-  ['next',"Next Actions",'GTD/NextActions/next.md',['call','email','follow up','book','send','draft','write','schedule','ping','reach out','review','submit','file','pay','fix','update'],"2","Single action, completable this week"],
-  ['int','@internet','GTD/NextActions/2.@internet.md',['online','web','login','website','portal'],"","Needs internet"],
-  ['ph','@philly','GTD/NextActions/3.@philly.md',['philly','philadelphia','pa'],"","Needs to be in Philly"],
-  ['tsq','@tsq','GTD/NextActions/4.@tsq.md',['tsq','market'],"","Needs to be at TSQ"],
-  ['think','@thinking','GTD/NextActions/6.@thinking.md',['think','plan','strategy','brainstorm','design','outline'],"","Deep thinking task"],
-  ['errands','@errands','GTD/NextActions/7.@errands.md',['errand','store','pick up','drop off'],"","Physical errands"],
-  ['phone','@phone','GTD/NextActions/9.@phone.md',['phone','call','ring'],"","Phone call"],
-  ['sixth','6th St','GTD/NextActions/10.6thst.md',['6th st','6th street'],"","Needs to be at 6th St"],
-  ['H1','HS · Finalize processes','GTD/Projects10KftCurrentQuarter/HS/FinalizeKeyProcessesAndL.md',['process','sop','finalize','documentation'],"","HS project"],
-  ['H2','HS · Sell key brands','GTD/Projects10KftCurrentQuarter/HS/Generatessalesforkeybrand.md',['sales','sell','brand','lead','revenue','client','deal'],"","HS project"],
-  ['H3','HS · Value models','GTD/Projects10KftCurrentQuarter/HS/MapoutHSVmodels.md',['value model','vmodel','pricing','positioning'],"","HS project"],
-  ['H4','HS · Optimize HR','GTD/Projects10KftCurrentQuarter/HS/OptimizeHR.md',['hr','hiring','people','team','hire'],"","HS project"],
-  ['H5','HS · Optimize finances','GTD/Projects10KftCurrentQuarter/HS/OptimizeHSFinances.md',['finance','accounting','budget','cash','margin'],"","HS project"],
-  ['H6','HS · Utilize tools','GTD/Projects10KftCurrentQuarter/HS/UtilizeToolsBuilt.md',['tool','software','automate','system'],"","HS project"],
-  ['W1','Waz · Network','GTD/Projects10KftCurrentQuarter/Waz/ActivateWazNetwork.md',['network','connect','relationship','reach out'],"","Personal project"],
-  ['W2','Waz · Education','GTD/Projects10KftCurrentQuarter/Waz/ExecuteEducationplan.md',['education','course','training','enroll','tuition'],"","Personal project"],
-  ['W3','Waz · Finances','GTD/Projects10KftCurrentQuarter/Waz/OptimizeWazFinances.md',['personal finance','budget','invest','save'],"","Personal project"],
-  ['W4','Waz · Nest','GTD/Projects10KftCurrentQuarter/Waz/SetupWaznest.md',['nest','home','apartment','house','move'],"","Personal project"],
-  ['W5','Waz · Paperwork','GTD/Projects10KftCurrentQuarter/Waz/UpdateWazPaperwork.md',['paperwork','document','license','id','passport','visa'],"","Personal project"],
-  ['nq','Next-quarter',null,['next quarter','q3','q4','next quarter'],"","Future quarter prep"],
-  ['wait','Waiting For','GTD/General/Waitingfor.md',['waiting','await','blocked','quote','approval','confirmation'],"3","Blocked on someone else"],
-  ['stars','6 stars','GTD/General/6stars.md',['6 stars','standard','commitment','relationship maintenance','weekly check'],"","Recurring standard commitment"],
-  ['dlread','DL / Read / Review','GTD/General/Downloadreadreview.md',['read','article','research','review','guide','tutorial','study','learn','look into','download','evaluate'],"4","Read/research/download"],
-  ['listen','Listen','GTD/General/Listen.md',['listen','podcast','episode','audio','audiobook','show','music'],"5","Audio content"],
-  ['bargain','Pickup at bargain','GTD/General/Pickupatbargain.md',['buy','purchase','order','pick','bargain','amazon','equipment','tool','book','subscription'],"6","Eventual purchase"],
-  ['tick','Tickler','GTD/General/Tickler.md',['tickler','remind','on','after','until','date'],"7","Time-sensitive reminder"],
-  ['horiz','Horizons of focus','GTD/General/HorizonsofFocus.md',['horizon','vision','purpose','mission','role','value','principle','focus'],"","Higher-level reflection"],
-  ['agF','Agenda · Fanm','GTD/Agenda/Fanm.md',['fanm','discuss with fanm'],"","Discuss with person"],
-  ['agJ','Agenda · Jeffie','GTD/Agenda/Jeffie.md',['jeffie','discuss with jeffie'],"","Discuss with person"],
-  ['agN','Agenda · Norah','GTD/Agenda/Norah.md',['norah','discuss with norah'],"","Discuss with person"],
-  ['agS','Agenda · Salta','GTD/Agenda/Salta.md',['salta','discuss with salta'],"","Discuss with person"],
-  ['cWin','Chk · Winning day','GTD/Checklists/Winningday.md',['winning day','morning routine','win'],"","Recurring checklist"],
-  ['cGro','Chk · Grocery','GTD/Checklists/Grocery.md',['milk','eggs','veggies','grocery','food','groceries'],"","Grocery list"],
-  ['cBill','Chk · Reccuring bills','GTD/Checklists/Reccuringbills.md',['rent','bill','mortgage','insurance','payment','subscription','recurring'],"","Recurring bills"],
-  ['cOff','Chk · Off day','GTD/Checklists/Offday.md',['off day','offday','rest'],"","Off-day routine"],
-  ['nonp','Non-project','GTD/Non-project/',null,"","Non-project area"],
-  ['sweek','Someday · weekly','GTD/SomedayMaybe/Someday2bereviewedweekly.md',['someday','weekly review','consider','maybe soon','important'],"8","Might do — review weekly"],
-  ['maybe','Maybe','GTD/SomedayMaybe/Maybe.md',['maybe','eventual','cool if','speculative','used to matter'],"9","Unlikely to act soon"],
-  ['bucket','Bucket list','GTD/SomedayMaybe/bucketlist.md',['bucket','life goal','someday far','travel','experience'],"0","One-day life goal"],
-  ['ref','Reference','Reference/',['reference','info on','background','fyi','note about','archive'],".","No action needed — info only"],
-  ['aia','AIA · agent AINT',null,['automate','draft','script','api','mcp','agent','report','process','data','research synthesis','format'],"a","AI agent can execute"],
-  ['delete','Delete',null,['delete','duplicate','outdated','no value','forget'],"x","No value / outdated"]
+  ['today',"Today",'GTD/YYYY-MM-DD.md',['today','asap','urgent','due now','deadline today'],"1"],
+  ['next',"Next Actions",'GTD/NextActions/next.md',['call','email','follow up','book','send','draft','write','schedule','ping','reach out','review','submit','file','pay','fix','update'],"2"],
+  ['int','@internet','GTD/NextActions/2.@internet.md',['online','web','login','website','portal'],""],
+  ['ph','@philly','GTD/NextActions/3.@philly.md',['philly','philadelphia','pa'],""],
+  ['tsq','@tsq','GTD/NextActions/4.@tsq.md',['tsq','market'],""],
+  ['think','@thinking','GTD/NextActions/6.@thinking.md',['think','plan','strategy','brainstorm','design','outline'],""],
+  ['errands','@errands','GTD/NextActions/7.@errands.md',['errand','store','pick up','drop off'],""],
+  ['phone','@phone','GTD/NextActions/9.@phone.md',['phone','call','ring'],""],
+  ['sixth','6th St','GTD/NextActions/10.6thst.md',['6th st','6th street'],""],
+  ['H1','HS · Finalize processes','GTD/Projects10KftCurrentQuarter/HS/FinalizeKeyProcessesAndL.md',['process','sop','finalize','documentation'],""],
+  ['H2','HS · Sell key brands','GTD/Projects10KftCurrentQuarter/HS/Generatessalesforkeybrand.md',['sales','sell','brand','lead','revenue','client','deal'],""],
+  ['H3','HS · Value models','GTD/Projects10KftCurrentQuarter/HS/MapoutHSVmodels.md',['value model','vmodel','pricing','positioning'],""],
+  ['H4','HS · Optimize HR','GTD/Projects10KftCurrentQuarter/HS/OptimizeHR.md',['hr','hiring','people','team','hire'],""],
+  ['H5','HS · Optimize finances','GTD/Projects10KftCurrentQuarter/HS/OptimizeHSFinances.md',['finance','accounting','budget','cash','margin'],""],
+  ['H6','HS · Utilize tools','GTD/Projects10KftCurrentQuarter/HS/UtilizeToolsBuilt.md',['tool','software','automate','system'],""],
+  ['W1','Waz · Network','GTD/Projects10KftCurrentQuarter/Waz/ActivateWazNetwork.md',['network','connect','relationship','reach out'],""],
+  ['W2','Waz · Education','GTD/Projects10KftCurrentQuarter/Waz/ExecuteEducationplan.md',['education','course','training','enroll','tuition'],""],
+  ['W3','Waz · Finances','GTD/Projects10KftCurrentQuarter/Waz/OptimizeWazFinances.md',['personal finance','budget','invest','save'],""],
+  ['W4','Waz · Nest','GTD/Projects10KftCurrentQuarter/Waz/SetupWaznest.md',['nest','home','apartment','house','move'],""],
+  ['W5','Waz · Paperwork','GTD/Projects10KftCurrentQuarter/Waz/UpdateWazPaperwork.md',['paperwork','document','license','id','passport','visa'],""],
+  ['nq','Next-quarter',null,['next quarter','q3','q4'],""],
+  ['wait','Waiting For','GTD/General/Waitingfor.md',['waiting','await','blocked','quote','approval','confirmation'],"3"],
+  ['stars','6 stars','GTD/General/6stars.md',['6 stars','standard','commitment','relationship maintenance','weekly check'],""],
+  ['dlread','DL / Read / Review','GTD/General/Downloadreadreview.md',['read','article','research','review','guide','tutorial','study','learn','look into','download','evaluate'],"4"],
+  ['listen','Listen','GTD/General/Listen.md',['listen','podcast','episode','audio','audiobook','show','music'],"5"],
+  ['bargain','Pickup at bargain','GTD/General/Pickupatbargain.md',['buy','purchase','order','pick','bargain','amazon','equipment','tool','book','subscription'],"6"],
+  ['tick','Tickler','GTD/General/Tickler.md',['tickler','remind','on','after','until','date'],"7"],
+  ['horiz','Horizons of focus','GTD/General/HorizonsofFocus.md',['horizon','vision','purpose','mission','role','value','principle','focus'],""],
+  ['agF','Agenda · Fanm','GTD/Agenda/Fanm.md',['fanm','discuss with fanm'],""],
+  ['agJ','Agenda · Jeffie','GTD/Agenda/Jeffie.md',['jeffie','discuss with jeffie'],""],
+  ['agN','Agenda · Norah','GTD/Agenda/Norah.md',['norah','discuss with norah'],""],
+  ['agS','Agenda · Salta','GTD/Agenda/Salta.md',['salta','discuss with salta'],""],
+  ['cWin','Chk · Winning day','GTD/Checklists/Winningday.md',['winning day','morning routine','win'],""],
+  ['cGro','Chk · Grocery','GTD/Checklists/Grocery.md',['milk','eggs','veggies','grocery','food','groceries'],""],
+  ['cBill','Chk · Reccuring bills','GTD/Checklists/Reccuringbills.md',['rent','bill','mortgage','insurance','payment','subscription','recurring'],""],
+  ['cOff','Chk · Off day','GTD/Checklists/Offday.md',['off day','offday','rest'],""],
+  ['nonp','Non-project','GTD/Non-project/',null,""],
+  ['sweek','Someday · weekly','GTD/SomedayMaybe/Someday2bereviewedweekly.md',['someday','weekly review','consider','maybe soon','important'],"8"],
+  ['maybe','Maybe','GTD/SomedayMaybe/Maybe.md',['maybe','eventual','cool if','speculative','used to matter'],"9"],
+  ['bucket','Bucket list','GTD/SomedayMaybe/bucketlist.md',['bucket','life goal','someday far','travel','experience'],"0"],
+  ['ref','Reference','Reference/',['reference','info on','background','fyi','note about','archive'],"."],
+  ['aia','AIA · agent AINT',null,['automate','draft','script','api','mcp','agent','report','process','data','research synthesis','format'],"a"],
+  ['delete','Delete',null,['delete','duplicate','outdated','no value','forget'],"x"]
 ];
-const DESTM={};DEST.forEach(d=>DESTM[d[0]]={label:d[1],path:d[2],kw:d[3]||[],key:d[4],desc:d[5],project:d[0][0]==='H'||d[0][0]==='W'});
+const DESTM={};DEST.forEach(d=>DESTM[d[0]]={label:d[1],path:d[2],kw:d[3]||[],key:d[4],project:d[0][0]==='H'||d[0][0]==='W'});
 const SCREENS=['capture','decide','commit'];
 const SCREEN_LABELS=[
   {n:'1',t:'Capture',h:'brain dump + inbox'},
@@ -313,16 +384,16 @@ const SCREEN_LABELS=[
 ];
 
 /* ===================== STATE ===================== */
-const S={screen:'capture',date:new Date().toISOString().slice(0,10),batch:20,items:[],raw:'',dump:'',focusIdx:-1};
+const S={screen:'capture',date:new Date().toISOString().slice(0,10),batch:25,items:[],raw:'',dump:'',focusIdx:-1,batchIdx:0};
 
 function today(){return new Date().toISOString().slice(0,10);}
 function kdate(){return $('revDate').value||S.date;}
 function stamp(){const s=$('saveState');if(s)s.textContent='saved '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000);}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
 
 /* ===================== SAVE / LOAD ===================== */
 function save(){
-  S.date=$('revDate').value;S.batch=+$('batch').value||20;S.dump=$('braindump').value;S.raw=$('raw').value;
+  S.date=$('revDate').value;S.batch=+$('batch').value||25;S.dump=$('braindump').value;S.raw=$('raw').value;
   try{localStorage.setItem(KEY,JSON.stringify(S));stamp();}catch(e){}
 }
 function load(){
@@ -337,7 +408,10 @@ function renderScreens(){
   SCREENS.forEach((s,i)=>{
     const L=SCREEN_LABELS[i];
     const b=document.createElement('button');
-    b.innerHTML=`<span class="n">${L.n}</span>${L.t}<span class="hint">${L.h}</span>`;
+    let routedPct='';
+    if(i===1&&S.items.length){const rt=S.items.filter(it=>it.dest).length;routedPct=`<span class="badge">${rt}/${S.items.length}</span>`;}
+    if(i===2&&S.items.length){const rt=S.items.filter(it=>it.dest&&it.dest!=='delete').length;routedPct=`<span class="badge">${rt} routed</span>`;}
+    b.innerHTML=`<span class="n">${L.n}</span>${L.t}<span class="hint">${L.h}</span>${routedPct}`;
     b.className=(S.screen===s?'active':'');
     b.onclick=()=>navScreen(s);
     nav.appendChild(b);
@@ -354,9 +428,7 @@ function navScreen(s){
 
 /* ===================== CAPTURE → DECIDE ===================== */
 function parseItems(text){
-  return text.split('\n')
-    .map(l=>l.replace(/^[-•*]\s*(\[.?\]\s*)?/,'').trim())
-    .filter(Boolean);
+  return text.split('\n').map(l=>l.replace(/^[-•*]\s*(\[.?\]\s*)?/,'').trim()).filter(Boolean);
 }
 function loadSample(){
   $('raw').value='Buy backup monitor\nCall Marcus re final deal\nListen to podcast ep 37\nRead the roof guide\nFile Q2 with accountant\nWaiting on DC quote\nAutomate lead report via agent\nFollow up with Jeffie next week\nSketch meetup talk\nBucket dinner ideas\nRent due next week\nResearch new CRM tools';
@@ -366,128 +438,99 @@ function goDecide(){
   const items=parseItems($('raw').value);
   if(!items.length){toast('Add inbox items first');return;}
   S.items=items.map(t=>({text:t,dest:'',conf:'',auto:false}));
-  save();navScreen('decide');smartAll();
+  S.batchIdx=0;save();navScreen('decide');smartAll();
 }
 
 /* ===================== SMART ROUTING ===================== */
-/* Returns {dest, conf, reasons} for an item */
 function smartRoute(text,dump){
   const s=text.toLowerCase();const d=(dump||'').toLowerCase();
   const scores={};
-
-  // keyword scoring — word-boundary match to avoid false positives (e.g. "id" in "ideas")
   DEST.forEach(dest=>{
-    const kw=dest[3]||[];
-    let sc=0;const hit=[];
-    kw.forEach(k=>{
-      const rk=k.toLowerCase();
-      const re=new RegExp('\\b'+rk.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b');
-      if(re.test(s)){sc+=3;hit.push(k);}
-    });
+    const kw=dest[3]||[];let sc=0;const hit=[];
+    kw.forEach(k=>{const re=new RegExp('\\b'+k.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b');if(re.test(s)){sc+=3;hit.push(k);}});
     if(sc>0)scores[dest[0]]={sc,hit};
   });
-
-  // brain-dump context: mild boost ONLY when item already has a signal
-  if(scores.today&&/today|asap|urgent|due now|deadline/i.test(d)){
-    scores.today.sc+=2;scores.today.hit.push('braindump');
+  if(scores.today&&/today|asap|urgent|due now|deadline/i.test(d)){scores.today.sc+=2;scores.today.hit.push('ctx');}
+  if(scores.wait&&/waiting|blocked|await|on hold/i.test(d)){scores.wait.sc+=2;scores.wait.hit.push('ctx');}
+  if(scores.aia&&/automate|have ai|agent|delegate/i.test(d)){scores.aia.sc+=2;scores.aia.hit.push('ctx');}
+  if(/^(call|email|text|ping|follow up|book|send|draft|write|schedule|review|submit|file|pay)\b/i.test(s)){
+    if(!scores.today)scores.next={sc:(scores.next?.sc||0)+2,hit:[...(scores.next?.hit||[]),'verb-first']};
   }
-  if(scores.wait&&/waiting|blocked|await|on hold/i.test(d)){
-    scores.wait.sc+=2;scores.wait.hit.push('braindump');
-  }
-  if(scores.aia&&/automate|have ai|agent|delegate/i.test(d)){
-    scores.aia.sc+=2;scores.aia.hit.push('braindump');
-  }
-
-  // structural signals
-  if(/^(call|email|text|ping|reach out to|follow up with|follow up on|book|send|draft|write|schedule|review|submit|file|pay)\b/i.test(s)){
-    if(!scores.today)scores.next={sc:(scores.next?.sc||0)+2,hit:['verb-first action']};
-  }
-  if(/^\[?\d{4}-\d{2}-\d{2}\]?\s*[—–-]/.test(s)){
-    scores.tick={sc:(scores.tick?.sc||0)+4,hit:['date-prefix']};
-  }
-  if(/^waiting for\b/i.test(s)){
-    scores.wait={sc:(scores.wait?.sc||0)+5,hit:['waiting-prefix']};
-  }
-
-  // pick best
+  if(/^\[?\d{4}-\d{2}-\d{2}\]?\s*[—–-]/.test(s)){scores.tick={sc:(scores.tick?.sc||0)+4,hit:['date-prefix']};}
+  if(/^waiting (for|on)\b/i.test(s)){scores.wait={sc:(scores.wait?.sc||0)+5,hit:['waiting-prefix']};}
   let best=null,bestSc=0;
-  Object.entries(scores).forEach(([k,v])=>{
-    if(v.sc>bestSc){bestSc=v.sc;best=k;}
-  });
+  Object.entries(scores).forEach(([k,v])=>{if(v.sc>bestSc){bestSc=v.sc;best=k;}});
   if(!best)return{dest:'',conf:'',reasons:[]};
-
-  // confidence from score + context match
-  const conf=bestSc>=6?'high':bestSc>=3?'medium':'low';
-  return{dest:best,conf,reasons:scores[best].hit};
+  return{dest:best,conf:bestSc>=6?'high':bestSc>=3?'medium':'low',reasons:scores[best].hit};
 }
 function smartAll(){
   const dump=S.dump||'';
-  S.items.forEach((it,i)=>{
-    const r=smartRoute(it.text,dump);
-    it.dest=r.dest;it.conf=r.conf;it.auto=it.conf==='high';
-  });
-  save();renderDecide();toast('Smart sort complete');
+  S.items.forEach(it=>{const r=smartRoute(it.text,dump);it.dest=r.dest;it.conf=r.conf;it.auto=it.conf==='high';});
+  S.batchIdx=0;save();renderDecide();toast('Smart sort complete');
 }
+function clearRoutes(){S.items.forEach(it=>{it.dest='';it.conf='';it.auto=false;});S.batchIdx=0;save();renderDecide();}
 
-/* ===================== DECIDE RENDER ===================== */
+/* ===================== DECIDE RENDER (with batching) ===================== */
 function renderDecide(){
   const rows=$('decideRows');rows.innerHTML='';
+  const total=S.items.length;
+  const batchSize=Math.max(5,+S.batch||25);
+  const pageCount=Math.ceil(total/batchSize)||1;
+  S.batchIdx=Math.max(0,Math.min(S.batchIdx,pageCount-1));
+  const start=S.batchIdx*batchSize;
+  const end=Math.min(start+batchSize,total);
+  const pageItems=S.items.slice(start,end);
   const autoSort=$('autoSort')?.checked;
 
-  // count exceptions
   const exc=S.items.filter(it=>it.conf!=='high').length;
   const auto=S.items.filter(it=>it.conf==='high').length;
-  $('decideCount').textContent=S.items.length
-    ? `${S.items.length} items · ${exc} need review · ${auto} auto-routed`
-    : 'No items yet';
+  $('decideCount').textContent=total?`${total} items · ${exc} need review · ${auto} auto-routed`:'No items yet';
 
-  S.items.forEach((it,i)=>{
+  pageItems.forEach((it,i)=>{
+    const gi=start+i;
     const row=document.createElement('div');
-    row.className='drow'+(it.auto?' auto':'')+(S.focusIdx===i?' focus':'');
-    row.dataset.i=i;
-
-    // number badge
-    const num=document.createElement('div');num.className='num';num.textContent=i+1;
-    row.appendChild(num);
-
-    // text input
+    row.className='drow'+(it.auto?' auto':'')+(S.focusIdx===gi?' focus':'');
+    row.dataset.i=gi;
+    const num=document.createElement('div');num.className='num';num.textContent=gi+1;row.appendChild(num);
     const txt=document.createElement('input');txt.type='text';txt.className='text-input';
     txt.value=it.text;txt.dataset.k='text';
-    txt.addEventListener('input',()=>{S.items[i].text=txt.value;save();});
-    txt.addEventListener('focus',()=>{S.focusIdx=i;renderDecide();});
+    txt.addEventListener('input',()=>{S.items[gi].text=txt.value;save();});
+    txt.addEventListener('focus',()=>{S.focusIdx=gi;renderDecide();});
     row.appendChild(txt);
-
-    // dest select
     const sel=document.createElement('select');sel.dataset.k='dest';
     sel.innerHTML='<option value="">— pick —</option>'+DEST.map(d=>{
-      const selTag=d[0]===it.dest?' selected':'';
-      return `<option value="${d[0]}"${selTag}>${esc(d[1])}</option>`;
+      return `<option value="${d[0]}"${d[0]===it.dest?' selected':''}>${esc(d[1])}</option>`;
     }).join('');
-    sel.addEventListener('change',()=>{
-      S.items[i].dest=sel.value;S.items[i].conf='high';S.items[i].auto=false;
-      save();renderDecide();updateCapacity();
-    });
+    sel.addEventListener('change',()=>{S.items[gi].dest=sel.value;S.items[gi].conf='high';S.items[gi].auto=false;save();renderDecide();updateCapacity();});
     row.appendChild(sel);
-
-    // quick shortcut hint
     const sc=document.createElement('span');sc.className='shortcut';
-    const dest=DESTM[it.dest];
-    if(dest&&dest.key){sc.textContent=dest.key;sc.title='Shortcut: '+dest.key;
-      sc.onclick=()=>{};}
+    const dest=DESTM[it.dest];if(dest&&dest.key){sc.textContent=dest.key;sc.title='Shortcut: '+dest.key;}
     row.appendChild(sc);
-
-    // confidence badge
-    const cb=document.createElement('span');cb.className='confbadge '+it.conf;
-    cb.textContent=it.conf||'—';
+    const cb=document.createElement('span');cb.className='confbadge '+it.conf;cb.textContent=it.conf||'—';
     row.appendChild(cb);
-
     rows.appendChild(row);
   });
 
+  // batch nav
+  const bn=$('batchNav');
+  if(total>batchSize){
+    bn.style.display='flex';
+    $('batchInfo').innerHTML=`Batch <b>${S.batchIdx+1}</b> of <b>${pageCount}</b> · items <b>${start+1}</b>–<b>${end}</b> of <b>${total}</b>`;
+    $('prevBatch').disabled=S.batchIdx===0;
+    $('nextBatch').disabled=S.batchIdx>=pageCount-1;
+  }else bn.style.display='none';
+
   updateCapacity();
 }
-
-/* keyboard navigation */
+function changeBatch(dir){
+  const total=S.items.length;const batchSize=Math.max(5,+S.batch||25);const pageCount=Math.ceil(total/batchSize);
+  S.batchIdx=Math.max(0,Math.min(S.batchIdx+dir,pageCount-1));
+  S.focusIdx=S.batchIdx*batchSize;
+  renderDecide();
+  // focus first input
+  setTimeout(()=>{const f=$('decideRows')?.querySelector('input.text-input');if(f)f.focus();},30);
+}
+/* keyboard nav */
 document.addEventListener('keydown',e=>{
   if(S.screen!=='decide')return;
   const tag=e.target.tagName.toLowerCase();
@@ -496,213 +539,190 @@ document.addEventListener('keydown',e=>{
     else if(e.key==='ArrowUp'){e.preventDefault();moveFocus(-1);}
     return;
   }
-  // shortcuts when not in input
-  if(e.key>='0'&&e.key<='9')assignShortcut(e.key);
-  else if(e.key==='a')assignShortcut('a');
-  else if(e.key==='x')assignShortcut('x');
-  else if(e.key==='.')assignShortcut('.');
+  if((e.key>='0'&&e.key<='9')||e.key==='a'||e.key==='x'||e.key==='.')assignShortcut(e.key);
 });
 function moveFocus(dir){
-  const next=S.focusIdx+dir;
-  if(next>=0&&next<S.items.length){
-    S.focusIdx=next;
-    renderDecide();
-    const rows=$('decideRows');
-    if(rows.children[next])rows.children[next].querySelector('input').focus();
+  const batchSize=Math.max(5,+S.batch||25);const start=S.batchIdx*batchSize;
+  let next=S.focusIdx+dir;
+  if(next<start)changeBatch(-1);
+  else if(next>=start+batchSize)changeBatch(1);
+  else {
+    S.focusIdx=next;renderDecide();
+    const rows=$('decideRows');if(rows.children[next-start])rows.children[next-start].querySelector('input').focus();
   }
 }
 function assignShortcut(key){
   if(S.focusIdx<0||S.focusIdx>=S.items.length)return;
-  const dest=DEST.find(d=>d[4]===key);
-  if(!dest)return;
-  S.items[S.focusIdx].dest=dest[0];
-  S.items[S.focusIdx].conf='high';
-  S.items[S.focusIdx].auto=false;
+  const dest=DEST.find(d=>d[4]===key);if(!dest)return;
+  S.items[S.focusIdx].dest=dest[0];S.items[S.focusIdx].conf='high';S.items[S.focusIdx].auto=false;
   save();moveFocus(1);
 }
-
-/* capacity bar */
 function updateCapacity(){
   const today=S.items.filter(it=>it.dest==='today').length;
   const week=S.items.filter(it=>it.dest==='next').length;
-  $('todayCount').textContent=today;
-  $('weekCount').textContent=week;
-  $('todayBar').style.width=Math.min(100,today/3*100)+'%';
-  $('todayBar').classList.toggle('over',today>3);
+  $('todayCount').textContent=today;$('weekCount').textContent=week;
+  $('todayBar').style.width=Math.min(100,today/3*100)+'%';$('todayBar').classList.toggle('over',today>3);
   $('weekBar').style.width=Math.min(100,week/15*100)+'%';
-}
-
-function clearRoutes(){
-  S.items.forEach(it=>{it.dest='';it.conf='';it.auto=false;});
-  save();renderDecide();
-}
-
-/* ===================== DECIDE → COMMIT ===================== */
-function goCommit(){
-  save();navScreen('commit');
 }
 
 /* ===================== COMMIT RENDER ===================== */
 function renderCommit(){
-  // summary
-  const groups={};
-  S.items.forEach(it=>{
-    if(!it.dest)return;
-    groups[it.dest]=groups[it.dest]||[];
-    groups[it.dest].push(it);
-  });
-  const grid=$('summaryGrid');
-  const today=groups.today?.length||0;
-  const week=groups.next?.length||0;
-  const aia=groups.aia?.length||0;
-  const wait=groups.wait?.length||0;
-  const del=groups.delete?.length||0;
-  grid.innerHTML=
-    sumBox(S.items.filter(it=>it.dest&&it.dest!=='delete').length,'Routed')+
-    sumBox(today,'Today')+sumBox(week,'This week')+
-    sumBox(aia,'AIA')+sumBox(wait,'Waiting')+sumBox(del,'Delete');
-
-  // plan grouped by destination
+  const groups={};S.items.forEach(it=>{if(!it.dest)return;groups[it.dest]=groups[it.dest]||[];groups[it.dest].push(it);});
+  const aia=groups.aia?.length||0,del=groups.delete?.length||0;
+  const routed=S.items.filter(it=>it.dest&&it.dest!=='delete').length;
+  $('summaryGrid').innerHTML=
+    sumBox(routed,'Routed')+sumBox(groups.today?.length||0,'Today')+sumBox(groups.next?.length||0,'This week')+
+    sumBox(aia,'AIA')+sumBox(groups.wait?.length||0,'Waiting')+sumBox(del,'Delete');
   const plan=$('commitPlan');plan.innerHTML='';
-  DEST.forEach(d=>{
-    const items=groups[d[0]];
-    if(!items||!items.length)return;
-    if(d[0]==='delete'||d[0]==='aia')return;
-    const g=document.createElement('div');g.className='dest-group';
-    const path=d[2]||'(no file)';
+  DEST.forEach(d=>{const items=groups[d[0]];if(!items||!items.length)return;if(d[0]==='delete'||d[0]==='aia')return;
+    const path=d[2]||'(no file)';const g=document.createElement('div');g.className='dest-group';
     g.innerHTML=`<h4>${esc(d[1])} <span class="via">${esc(path)}</span></h4><ul>`+
-      items.map(it=>`<li>${esc(it.text)} <span class="via">${it.auto?'auto':'manual'}</span></li>`).join('')+
-      '</ul>';
-    plan.appendChild(g);
-  });
+      items.map(it=>`<li>${esc(it.text)} <span class="via">${it.auto?'auto':'manual'}</span></li>`).join('')+'</ul>';
+    plan.appendChild(g);});
   if(!plan.innerHTML)plan.innerHTML='<div class="empty-hint">No items routed yet.</div>';
-
-  // AIA
-  const aiaEl=$('aiaPlan');
-  $('aiaCount').textContent=aia;
-  aiaEl.innerHTML=aia
-    ? '<ul>'+(groups.aia||[]).map(it=>`<li>${esc(it.text)}</li>`).join('')+'</ul>'
-    : '<div class="empty-hint">No AIA tasks.</div>';
-
-  // deletions
-  const delEl=$('delPlan');
-  $('delCount').textContent=del;
-  delEl.innerHTML=del
-    ? '<ul>'+(groups.delete||[]).map(it=>`<li>${esc(it.text)}</li>`).join('')+'</ul>'
-    : '<div class="empty-hint">None marked for deletion.</div>';
-
-  // build manifest
+  $('aiaCount').textContent=aia;$('aiaPlan').innerHTML=aia?'<ul>'+(groups.aia||[]).map(it=>`<li>${esc(it.text)}</li>`).join('')+'</ul>':'<div class="empty-hint">None.</div>';
+  $('delCount').textContent=del;$('delPlan').innerHTML=del?'<ul>'+(groups.delete||[]).map(it=>`<li>${esc(it.text)}</li>`).join('')+'</ul>':'<div class="empty-hint">None.</div>';
   buildManifest();
 }
 function sumBox(n,l){return`<div class="sum"><div class="n">${n}</div><div class="l">${l}</div></div>`;}
 
 /* ===================== MANIFEST ===================== */
 function buildManifest(){
-  const date=kdate();
-  const groups={};
-  S.items.forEach(it=>{
-    if(!it.dest)return;
-    groups[it.dest]=groups[it.dest]||[];
-    groups[it.dest].push(it);
-  });
-
-  let md=`# Weekly Review — ${date}\n\n`;
-  md+=`## Brain dump\n${S.dump||'(none)'}\n\n`;
-
-  // routed items by dest
-  md+=`## Routed items\n\n`;
-  DEST.forEach(d=>{
-    const items=groups[d[0]];
-    if(!items||!items.length)return;
-    if(d[0]==='delete'||d[0]==='aia')return;
-    const path=d[2]||'(no file)';
-    md+=`### ${d[1]} — \`${path}\`\n`;
-    items.forEach(it=>md+=`- [ ] ${it.text}\n`);
-    md+='\n';
-  });
-
-  // AIA frontmatter
+  const date=kdate();const groups={};
+  S.items.forEach(it=>{if(!it.dest)return;groups[it.dest]=groups[it.dest]||[];groups[it.dest].push(it);});
+  let md=`# Weekly Review — ${date}\n\n## Brain dump\n${S.dump||'(none)'}\n\n## Routed items\n\n`;
+  DEST.forEach(d=>{const items=groups[d[0]];if(!items||!items.length)return;if(d[0]==='delete'||d[0]==='aia')return;
+    md+=`### ${d[1]} — \`${d[2]||'(no file)'}\`\n`;items.forEach(it=>md+=`- [ ] ${it.text}\n`);md+='\n';});
   const aiaItems=groups.aia||[];
-  if(aiaItems.length){
-    md+=`## AIA tasks\n\n`;
-    aiaItems.forEach(it=>{
-      md+=`---\ntags:\n  - task\ntitle: ${it.text}\nstatus: todo\npriority: medium\nAIA: true\nagent: AINT\n---\n\n`;
-    });
-  }
-
-  // deletions
+  if(aiaItems.length){md+=`## AIA tasks\n\n`;aiaItems.forEach(it=>{md+=`---\ntags:\n  - task\ntitle: ${it.text}\nstatus: todo\npriority: medium\nAIA: true\nagent: AINT\n---\n\n`;});}
   const delItems=groups.delete||[];
-  if(delItems.length){
-    md+=`## Deletions (confirm)\n`;
-    delItems.forEach(it=>md+=`- ${it.text}\n`);
-    md+='\n';
-  }
-
-  // archive + apply steps
-  md+=`## Apply steps\n\n1. Archive originals in Obsidian:\n`;
-  md+=`   - Inbox/In.md → GTD/Archive/${date}_In.md\n`;
-  md+=`   - routing-staging.md → GTD/Archive/${date}_routing-staging.md\n`;
-  md+=`   - GTD/NextActions/next.md → GTD/Archive/${date}_next.md\n\n`;
-  md+=`2. Remove routed items from Inbox/In.md\n\n`;
-  md+=`3. Append each item to its destination (see above)\n\n`;
-  md+=`4. Create Inbox/IN-review-${date}.md with the Kanban board below\n\n`;
-
-  // kanban
-  md+=`## Kanban board — Inbox/IN-review-${date}.md\n\n---\nkanban-plugin: board\n---\n\n`;
-  const cols=[['🔴 Today','today'],['🟡 This week','next'],['⏳ Waiting','wait'],['💤 Someday','sweek'],
-    ['🤖 AIA','aia'],['🛒 Bargain','bargain'],['🎧 Listen','listen'],['📚 DL/Read','dlread'],
-    ['📅 Tickler','tick'],['🗑 Delete','delete']];
-  cols.forEach(c=>{
-    md+=`## ${c[0]}\n`;
-    const items=groups[c[1]]||[];
-    if(items.length)items.forEach(it=>md+=`- [ ] ${it.text}\n`);
-    else md+=`(empty)\n`;
-    md+='\n';
-  });
+  if(delItems.length){md+=`## Deletions (confirm)\n`;delItems.forEach(it=>md+=`- ${it.text}\n`);md+='\n';}
+  md+=`## Apply steps\n\n1. Archive originals:\n   - Inbox/In.md → GTD/Archive/${date}_In.md\n   - routing-staging.md → GTD/Archive/${date}_routing-staging.md\n   - GTD/NextActions/next.md → GTD/Archive/${date}_next.md\n\n2. Remove routed items from Inbox/In.md\n\n3. Append each item to its destination (see above)\n\n4. Create Inbox/IN-review-${date}.md with the Kanban below\n\n`;
+  md+=`## Kanban — Inbox/IN-review-${date}.md\n\n---\nkanban-plugin: board\n---\n\n`;
+  const cols=[['🔴 Today','today'],['🟡 This week','next'],['⏳ Waiting','wait'],['💤 Someday','sweek'],['🤖 AIA','aia'],['🛒 Bargain','bargain'],['🎧 Listen','listen'],['📚 DL/Read','dlread'],['📅 Tickler','tick'],['🗑 Delete','delete']];
+  cols.forEach(c=>{md+=`## ${c[0]}\n`;const items=groups[c[1]]||[];items.length?items.forEach(it=>md+=`- [ ] ${it.text}\n`):md+='(empty)\n';md+='\n';});
   md+=`***\n\n## Archive\n\n- [ ] done\n\n%% kanban:settings\n{"kanban-plugin":"board","list-collapse":[${cols.map(()=>'false').join(',')}]}\n%%\n`;
-
   $('manifestOut').textContent=md;
 }
-
-/* ===================== APPLY ===================== */
 function applyAll(){
   const date=kdate();
   const routed=S.items.filter(it=>it.dest&&it.dest!=='delete').length;
-  const skipped=S.items.filter(it=>!it.dest).length;
   const aia=S.items.filter(it=>it.dest==='aia').length;
   const del=S.items.filter(it=>it.dest==='delete').length;
-
-  const r=$('applyReceipt');
-  r.style.display='block';
-  r.innerHTML=`<h3>✓ Weekly review applied — ${date}</h3>
-    <div class="step"><b>${routed}</b> items routed to destinations</div>
-    <div class="step"><b>${aia}</b> AIA tasks queued for agent AINT</div>
-    <div class="step"><b>${del}</b> items marked for deletion (confirm in Obsidian)</div>
-    <div class="step"><b>${skipped}</b> items skipped (no route assigned)</div>
-    <div class="step" style="margin-top:12px;color:var(--muted);font-size:12px">Archive copies created · IN-review-${date}.md generated · manifest ready in Obsidian</div>
-    <div class="btn-row" style="margin-top:14px">
-      <button class="btn sm ghost" onclick="copyEl('manifestOut')">Copy manifest</button>
-      <button class="btn sm ghost" onclick="exportManifest()">⤓ Download .md</button>
-    </div>`;
-
-  save();toast('Apply complete');
+  const skipped=S.items.filter(it=>!it.dest).length;
+  const r=$('applyReceipt');r.style.display='block';
+  r.innerHTML=`<h3>✓ Plan ready — ${date}</h3>
+    <div class="step"><b>${routed}</b> items routed · <b>${aia}</b> AIA tasks · <b>${del}</b> deletions · <b>${skipped}</b> skipped</div>
+    <div class="step" style="margin-top:8px;color:var(--muted);font-size:11px">Copy or download the manifest below and apply in Obsidian (archive first, then append).</div>
+    <div class="btn-row" style="margin-top:10px"><button class="btn sm ghost" onclick="copyEl('manifestOut')">Copy manifest</button><button class="btn sm ghost" onclick="exportManifest()">⤓ Download .md</button></div>`;
+  save();toast('Plan ready');
 }
-
 function exportManifest(){
-  const md=$('manifestOut').textContent;
-  if(!md.trim()){toast('Nothing to export');return;}
-  const blob=new Blob([md],{type:'text/markdown'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download='weekly-review-'+today()+'.md';a.click();
-  toast('Manifest downloaded');
+  const md=$('manifestOut').textContent;if(!md.trim()){toast('Nothing to export');return;}
+  const blob=new Blob([md],{type:'text/markdown'});const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='weekly-review-'+today()+'.md';a.click();toast('Downloaded');
+}
+function copyEl(id){const el=$(id);if(!el)return;const ta=document.createElement('textarea');ta.value=el.textContent;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Copied');}
+
+/* ===================== VOICE / GROQ TRANSCRIPTION ===================== */
+const VOICE_KEY='weeklyd.groq';
+let mediaRecorder=null,audioChunks=[],recordingTimer=null,recStart=0;
+const voiceWaves=$('voiceWaves');
+// build wave bars
+for(let i=0;i<18;i++){const s=document.createElement('span');s.style.height='4px';voiceWaves.appendChild(s);}
+
+function getGroqKey(){return localStorage.getItem(VOICE_KEY)||'';}
+
+async function toggleRecord(){
+  if(mediaRecorder&&mediaRecorder.state==='recording'){stopRecord();return;}
+  const key=getGroqKey();
+  if(!key){toast('Set your Groq key first ⚙');openSettings();return;}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    audioChunks=[];
+    mediaRecorder=new MediaRecorder(stream);
+    mediaRecorder.ondataavailable=e=>audioChunks.push(e.data);
+    mediaRecorder.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());await handleRecording();};
+    mediaRecorder.start();
+    recStart=Date.now();
+    setRecordingUI(true);
+    recordingTimer=setInterval(updateRecTimer,250);
+  }catch(e){
+    toast('Mic permission denied');console.error(e);
+  }
+}
+function stopRecord(){
+  if(mediaRecorder&&mediaRecorder.state==='recording')mediaRecorder.stop();
+  clearInterval(recordingTimer);
+  setRecordingUI(false);
+}
+function setRecordingUI(on){
+  const box=$('voiceBox'),btn=$('recBtn'),status=$('voiceStatus'),timer=$('voiceTimer');
+  box.classList.toggle('recording',on);
+  btn.classList.toggle('on',on);
+  btn.innerHTML=on?'⏹ Stop':'🎤 Record';
+  status.className='voice-status'+(on?' rec':'');
+  status.textContent=on?'Recording… speak now.':'Transcribing…';
+  if(!on)timer.textContent='';
+}
+function updateRecTimer(){
+  const s=Math.floor((Date.now()-recStart)/1000);
+  $('voiceTimer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+}
+async function handleRecording(){
+  $('voiceStatus').innerHTML='<span class="spinner"></span> Transcribing…';
+  try{
+    const blob=new Blob(audioChunks,{type:'audio/webm'});
+    const key=getGroqKey();
+    const model=localStorage.getItem('groqModel')||'whisper-large-v3-turbo';
+    const text=await groqTranscribe(key,blob,model);
+    if(text&&text.trim()){
+      const ta=$('braindump');
+      ta.value=(ta.value?ta.value.trim()+'\n':'')+text.trim();
+      save();
+      $('voiceStatus').textContent='Added to brain dump ✓';
+      toast('Transcribed ✓');
+    }else{
+      $('voiceStatus').textContent='No speech detected. Try again.';
+    }
+  }catch(e){
+    $('voiceStatus').textContent='Error: '+e.message;
+    toast('Transcription failed');
+  }
+  if(!$('voiceStatus').textContent.includes('Transcribing')){}
+}
+async function groqTranscribe(apiKey,blob,model){
+  const fd=new FormData();
+  fd.append('file',blob,'audio.webm');
+  fd.append('model',model);
+  fd.append('response_format','text');
+  const res=await fetch('https://api.groq.com/openai/v1/audio/transcriptions',{
+    method:'POST',
+    headers:{'Authorization':'Bearer '+apiKey},
+    body:fd
+  });
+  if(!res.ok)throw new Error('Groq error '+res.status);
+  return await res.text();
 }
 
-function copyEl(id){const el=$(id);if(!el)return;const ta=document.createElement('textarea');ta.value=el.textContent;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Copied '+id);}
+/* ===================== SETTINGS ===================== */
+function openSettings(){
+  $('groqKey').value=getGroqKey();
+  $('groqModel').value=localStorage.getItem('groqModel')||'whisper-large-v3-turbo';
+  $('settingsModal').classList.add('show');
+}
+function closeSettings(){$('settingsModal').classList.remove('show');}
+function saveSettings(){
+  localStorage.setItem(VOICE_KEY,$('groqKey').value.trim());
+  localStorage.setItem('groqModel',$('groqModel').value);
+  closeSettings();toast('Settings saved');
+}
+$('settingsBtn').addEventListener('click',openSettings);
+$('settingsModal').addEventListener('click',e=>{if(e.target===$('settingsModal'))closeSettings();});
 
 /* ===================== INIT ===================== */
 (function(){
   load();
-  // fix missing parens in DEST array (forward-safe)
   renderScreens();
   navScreen('capture');
 })();
